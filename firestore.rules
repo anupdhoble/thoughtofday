@@ -1,0 +1,58 @@
+rules_version = '2';
+
+// This Firebase project is shared with another app. Do NOT replace that app's rules with this
+// file: copy the block between the BEGIN and END lines into the rules it already has.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- BEGIN Daily Thought ----
+    match /dailyThought/app {
+      function dtOwner(uid) {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function dtAdmin() {
+        return request.auth != null
+          && exists(/databases/$(database)/documents/dailyThought/app/admins/$(request.auth.uid));
+      }
+      function dtQuote(q) {
+        return q.text is string && q.text.size() > 0 && q.text.size() <= 600
+          && q.category is string && q.category.size() <= 40
+          && q.attribution in ['verified', 'uncertain', 'paraphrase', 'ai', 'personal']
+          && (q.author == null || (q.author is string && q.author.size() <= 120));
+      }
+
+      // Public library: anyone can read, only owners listed under /admins can write.
+      match /quotes/{id} {
+        allow read: if true;
+        allow create, update: if dtAdmin() && dtQuote(request.resource.data);
+        allow delete: if dtAdmin();
+      }
+
+      // Admins are added by hand in the Firebase console. No client can write here.
+      match /admins/{uid} {
+        allow get: if dtOwner(uid);
+      }
+
+      // Private data: each person can only reach their own.
+      match /users/{uid} {
+        match /favorites/{id} {
+          allow read, delete: if dtOwner(uid);
+          allow create, update: if dtOwner(uid) && request.resource.data.at is int && dtQuote(request.resource.data.quote);
+        }
+        match /history/{id} {
+          allow read, delete: if dtOwner(uid);
+          allow create, update: if dtOwner(uid) && request.resource.data.at is int && dtQuote(request.resource.data.quote);
+        }
+        match /personalQuotes/{id} {
+          allow read, delete: if dtOwner(uid);
+          allow create, update: if dtOwner(uid) && request.resource.data.at is int && dtQuote(request.resource.data.quote);
+        }
+        match /preferences/{id} {
+          allow read, delete: if dtOwner(uid);
+          allow create, update: if dtOwner(uid) && id in ['main', 'activity'] && request.resource.data.size() <= 10;
+        }
+      }
+    }
+    // ---- END Daily Thought ----
+  }
+}

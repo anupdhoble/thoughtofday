@@ -1,0 +1,33 @@
+// Checks firestore.rules against the local emulator. Start it first:
+//   npx firebase-tools@14 emulators:start --project spendwise-fb380   (needs Java 21)
+const P='spendwise-fb380',B=`http://127.0.0.1:8080/v1/projects/${P}/databases/(default)/documents/`;
+const b64=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
+const tok=u=>`${b64({alg:'none'})}.${b64({sub:u,user_id:u,aud:P,iss:'https://securetoken.google.com/'+P,iat:1,exp:9e9,auth_time:1,firebase:{sign_in_provider:'google.com',identities:{}}})}.`;
+const s=v=>({stringValue:v}),q=(x={})=>({text:s('Hi there'),category:s('Focus'),attribution:s('ai'),author:{nullValue:null},...x});
+const item=(x)=>({at:{integerValue:'1'},quote:{mapValue:{fields:q(x)}}});
+const call=async(m,p,u,f)=>(await fetch(B+p+(m==='PATCH'?'':''),{method:m,headers:{...(u&&{authorization:'Bearer '+(u==='owner'?'owner':tok(u))}),'content-type':'application/json'},body:f&&JSON.stringify({fields:f})})).status;
+let bad=0;const t=async(n,exp,...a)=>{const r=await call(...a);const ok=exp?r===200:r===403;if(!ok)bad++;console.log(ok?'ok  ':'FAIL',n,r)};
+const A='dailyThought/app/';
+await call('PATCH',A+'admins/boss','owner',{x:s('1')});await call('PATCH','spendwise/x','owner',{x:s('1')});
+await t('owner writes own favorite',1,'PATCH',A+'users/u1/favorites/a','u1',item());
+await t('owner reads own',1,'GET',A+'users/u1/favorites/a','u1');
+await t('owner lists own',1,'GET',A+'users/u1/favorites','u1');
+await t('other user cannot read',0,'GET',A+'users/u1/favorites/a','u2');
+await t('other user cannot write',0,'PATCH',A+'users/u1/favorites/b','u2',item());
+await t('other user cannot delete',0,'DELETE',A+'users/u1/favorites/a','u2');
+await t('guest cannot read private',0,'GET',A+'users/u1/history','');
+await t('oversized text refused',0,'PATCH',A+'users/u1/favorites/c','u1',item({text:s('x'.repeat(700))}));
+await t('unknown subcollection refused',0,'PATCH',A+'users/u1/other/c','u1',item());
+await t('preferences allowed',1,'PATCH',A+'users/u1/preferences/main','u1',{categories:{arrayValue:{}}});
+await t('guest cannot write library',0,'PATCH',A+'quotes/z','',q());
+await t('user cannot write library',0,'PATCH',A+'quotes/z','u1',q());
+await t('user cannot make self admin',0,'PATCH',A+'admins/u1','u1',{x:s('1')});
+await t('admin cannot add admins',0,'PATCH',A+'admins/u1','boss',{x:s('1')});
+await t('admin writes library',1,'PATCH',A+'quotes/z','boss',q());
+await t('admin bad attribution refused',0,'PATCH',A+'quotes/y','boss',q({attribution:s('fake')}));
+await t('guest reads library',1,'GET',A+'quotes',''); 
+await t('guest cannot read admins',0,'GET',A+'admins/boss','');
+await t('other app data untouched by our block',0,'GET','spendwise/x','u1');
+await call('DELETE',A+'quotes/z','boss');
+console.log(bad ? `${bad} FAILED` : 'All rules checks pass.');
+process.exitCode = bad ? 1 : 0;

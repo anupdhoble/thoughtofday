@@ -1,0 +1,36 @@
+// Loaded on demand (see AuthContext), so the first paint never waits for Firebase.
+import { getApps, initializeApp } from 'firebase/app';
+import {
+  GoogleAuthProvider, browserLocalPersistence, connectAuthEmulator, getAuth, onAuthStateChanged,
+  setPersistence, signInWithCredential, signInWithPopup, signOut, type User,
+} from 'firebase/auth';
+import { USE_EMULATORS, firebaseConfig } from '../config/firebase.ts';
+
+const existing = getApps()[0];
+export const app = existing ?? initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+if (USE_EMULATORS && !existing) connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+
+export const watchUser = (cb: (user: User | null) => void): (() => void) => onAuthStateChanged(auth, cb);
+
+export async function googleSignIn(): Promise<void> {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  await setPersistence(auth, browserLocalPersistence);
+  if (import.meta.env.DEV && USE_EMULATORS) {
+    // The local Auth emulator accepts unsigned identities, so tests need no Google window.
+    const { emulatorUser } = window as { emulatorUser?: object };
+    const claims = JSON.stringify({ sub: 'dev', email: 'dev@example.com', name: 'Dev Reader', email_verified: true, ...emulatorUser });
+    await signInWithCredential(auth, GoogleAuthProvider.credential(claims));
+    return;
+  }
+  await signInWithPopup(auth, provider);
+}
+
+export const googleSignOut = (): Promise<void> => signOut(auth);
+
+export async function startAnalytics(): Promise<void> {
+  if (!('measurementId' in firebaseConfig) || USE_EMULATORS) return;
+  const { getAnalytics, isSupported } = await import('firebase/analytics');
+  if (await isSupported()) getAnalytics(app);
+}
