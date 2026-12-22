@@ -1,0 +1,48 @@
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router';
+import { Layout } from './components/Layout.tsx';
+import { AuthProvider } from './state/AuthContext.tsx';
+import { CatalogProvider } from './state/CatalogContext.tsx';
+import { ToastProvider } from './state/ToastContext.tsx';
+import { UserDataProvider } from './state/UserDataContext.tsx';
+import { Home } from './pages/Home.tsx';
+import { Explore } from './pages/Explore.tsx';
+import { Categories } from './pages/Categories.tsx';
+import { Favorites } from './pages/Favorites.tsx';
+import { History } from './pages/History.tsx';
+import { Settings } from './pages/Settings.tsx';
+import { Thought } from './pages/Thought.tsx';
+import { NotFound } from './pages/NotFound.tsx';
+
+const Manage = lazy(() => import('./pages/Manage.tsx'));
+
+// Keep in step with scripts/static-routes.mjs, which writes a real page for each path.
+export function App() {
+  return (
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ToastProvider>
+        <AuthProvider>
+          <UserDataProvider>
+            <CatalogProvider>
+              <Suspense>
+                <Routes>
+                  <Route element={<Layout />}>
+                    <Route index element={<Home />} />
+                    <Route path="explore" element={<Explore />} />
+                    <Route path="categories" element={<Categories />} />
+                    <Route path="favorites" element={<Favorites />} />
+                    <Route path="history" element={<History />} />
+                    <Route path="settings" element={<Settings />} />
+                    <Route path="thought" element={<Thought />} />
+                    <Route path="manage" element={<Manage />} />
+                    <Route path="*" element={<NotFound />} />
+                  </Route>
+                </Routes>
+              </Suspense>
+            </CatalogProvider>
+          </UserDataProvider>
+        </AuthProvider>
+      </ToastProvider>
+    </BrowserRouter>
+  );
+}
