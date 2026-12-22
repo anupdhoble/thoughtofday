@@ -1,7 +1,7 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { Layout } from './components/Layout.tsx';
-import { AuthProvider } from './state/AuthContext.tsx';
+import { AuthProvider, useAuth } from './state/AuthContext.tsx';
 import { CatalogProvider } from './state/CatalogContext.tsx';
 import { ToastProvider } from './state/ToastContext.tsx';
 import { UserDataProvider } from './state/UserDataContext.tsx';
@@ -12,9 +12,16 @@ import { Favorites } from './pages/Favorites.tsx';
 import { History } from './pages/History.tsx';
 import { Settings } from './pages/Settings.tsx';
 import { Thought } from './pages/Thought.tsx';
+import { Login } from './pages/Login.tsx';
 import { NotFound } from './pages/NotFound.tsx';
 
 const Manage = lazy(() => import('./pages/Manage.tsx'));
+
+/** Nothing behind this renders, or loads anyone's data, until there is a signed-in user. */
+function RequireSignIn({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  return user ? children : <Login />;
+}
 
 // Keep in step with scripts/static-routes.mjs, which writes a real page for each path.
 export function App() {
@@ -22,6 +29,7 @@ export function App() {
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ToastProvider>
         <AuthProvider>
+          <RequireSignIn>
           <UserDataProvider>
             <CatalogProvider>
               <Suspense>
@@ -41,6 +49,7 @@ export function App() {
               </Suspense>
             </CatalogProvider>
           </UserDataProvider>
+          </RequireSignIn>
         </AuthProvider>
       </ToastProvider>
     </BrowserRouter>

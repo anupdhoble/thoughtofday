@@ -5,7 +5,9 @@ import { useToast } from './ToastContext.tsx';
 export interface Account { uid: string; name: string; email: string; photo: string | null }
 interface AuthValue {
   user: Account | null;
-  /** True while a remembered session is being restored or the Google window is open. */
+  /** A remembered session is being restored; not yet known whether it is still valid. */
+  restoring: boolean;
+  /** The Google window is open. */
   busy: boolean;
   signIn(): Promise<void>;
   signOut(): Promise<void>;
@@ -37,7 +39,8 @@ export function authMessage(code: string): string | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const toast = useToast();
   const [user, setUser] = useState<Account | null>(null);
-  const [busy, setBusy] = useState(() => load('session', false));
+  const [restoring, setRestoring] = useState(() => load('session', false));
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let stop: (() => void) | undefined;
@@ -49,17 +52,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         stop = m.watchUser((u) => {
           save('session', !!u);
           setUser(u && { uid: u.uid, name: u.displayName ?? u.email ?? 'Reader', email: u.email ?? '', photo: u.photoURL });
-          setBusy(false);
+          setRestoring(false);
         });
         if (import.meta.env.PROD) void m.startAnalytics().catch(() => undefined);
       } catch {
-        setBusy(false); // offline: the app carries on as a guest
+        if (!cancelled) setRestoring(false);
       }
     };
-    // Restore a known session at once. Otherwise preload once the page has settled, so the
-    // Google window later opens directly from the click and is not blocked as a pop-up.
-    const timer = setTimeout(start, load('session', false) ? 0 : 1500);
-    return () => { cancelled = true; clearTimeout(timer); stop?.(); };
+    // Loaded before the click, so the Google window opens directly and is not blocked as a pop-up.
+    void start();
+    return () => { cancelled = true; stop?.(); };
   }, []);
 
   const signIn = useCallback(async () => {
@@ -83,6 +85,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [toast]);
 
-  const value = useMemo(() => ({ user, busy, signIn, signOut }), [user, busy, signIn, signOut]);
+  const value = useMemo(() => ({ user, restoring, busy, signIn, signOut }), [user, restoring, busy, signIn, signOut]);
   return <AuthContext value={value}>{children}</AuthContext>;
 }

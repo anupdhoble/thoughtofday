@@ -63,7 +63,9 @@ dailyThought/app/users/{uid}/personalQuotes/{id}
 dailyThought/app/users/{uid}/preferences/{main|activity}
 ```
 
-Guests get the same features from local storage. Signing in moves their data into the account.
+The app opens on a sign-in page (`src/pages/Login.tsx`) and shows nothing else until someone signs in with Google. Any Google account is accepted. This is a front door, not a lock on the quotes themselves: they are public files. Private data is protected by the Firestore rules.
+
+If Firestore is unavailable, data is kept in local storage and moves into the account later.
 
 ## Adding quotes
 

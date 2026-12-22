@@ -6,8 +6,8 @@ import { useAuth } from './AuthContext.tsx';
 import { LocalBackend, clearGuest, readGuest, type Backend, type ItemCollection } from './backend.ts';
 import { useToast } from './ToastContext.tsx';
 
-/** local: saved on this device · cloud: synced · blocked: signed in but Firestore refused */
-export type SyncStatus = 'local' | 'connecting' | 'cloud' | 'blocked';
+/** cloud: synced · blocked: Firestore refused, so data is kept on this device */
+export type SyncStatus = 'connecting' | 'cloud' | 'blocked';
 
 interface UserDataValue {
   data: UserData;
@@ -31,13 +31,14 @@ export const useUserData = () => useContext(UserDataContext)!;
 const snapshot = (q: Quote): Quote => JSON.parse(JSON.stringify(q)) as Quote;
 
 export function UserDataProvider({ children }: { children: ReactNode }) {
-  const { user, busy } = useAuth();
+  const { user } = useAuth();
   const toast = useToast();
   const uid = user?.uid ?? null;
-  const [data, setData] = useState<UserData>(() => (busy ? EMPTY_USER_DATA : readGuest()));
-  const [sync, setSync] = useState<SyncStatus>(busy ? 'connecting' : 'local');
+  const [data, setData] = useState<UserData>(EMPTY_USER_DATA);
+  const [sync, setSync] = useState<SyncStatus>('connecting');
   const [isAdmin, setIsAdmin] = useState(false);
   const backend = useRef<Backend | null>(null);
+  const waiting = useRef<((b: Backend) => Promise<void>)[]>([]);
   const latest = useRef(data);
   latest.current = data;
 
@@ -45,24 +46,20 @@ export function UserDataProvider({ children }: { children: ReactNode }) {
     let stop: (() => void) | undefined;
     let cancelled = false;
     const receive = (next: UserData) => { latest.current = next; setData(next); };
-    const goLocal = (status: SyncStatus) => {
+    const goLocal = () => {
       stop?.();
       const local = new LocalBackend();
       backend.current = local;
       stop = local.subscribe(receive);
-      setSync(status);
+      setSync('blocked');
     };
     setIsAdmin(false);
-    if (!uid) {
-      if (busy) return; // a remembered session is still being restored
-      goLocal('local');
-      return () => stop?.();
-    }
+    if (!uid) return; // the sign-in page is showing
     setSync('connecting');
     const fail = (error: unknown) => {
       if (cancelled || backend.current instanceof LocalBackend) return;
       console.warn('Cloud sync is unavailable; saving on this device instead.', error);
-      goLocal('blocked');
+      goLocal();
     };
     backend.current = null;
     import('./firestoreBackend.ts').then((m) => {
@@ -82,15 +79,23 @@ export function UserDataProvider({ children }: { children: ReactNode }) {
       m.checkAdmin(uid).then((ok) => { if (!cancelled) setIsAdmin(ok); }, () => undefined);
     }).catch(fail);
     return () => { cancelled = true; stop?.(); };
-  }, [uid, busy && !uid]);
+  }, [uid]);
 
+  /** Actions read `latest` when they run, so ones queued during connection see the synced data. */
   const write = useCallback((action: (b: Backend) => Promise<void>) => {
-    if (!backend.current) return;
+    if (!backend.current) {
+      waiting.current.push(action);
+      return;
+    }
     action(backend.current).catch((error: unknown) => {
       console.warn('Save failed', error);
       toast('That could not be saved. Please try again.', 'error');
     });
   }, [toast]);
+
+  useEffect(() => {
+    if (sync !== 'connecting') for (const action of waiting.current.splice(0)) write(action);
+  }, [sync, write]);
 
   const timeZone = data.preferences.timeZone ?? deviceTimeZone();
 
@@ -103,22 +108,25 @@ export function UserDataProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<UserDataValue>(() => {
     const touch = (quote: Quote, copied: boolean) => {
-      const previous = latest.current.history[quote.id];
       const now = Date.now();
-      // One entry per quote. Re-seeing the same line within the hour is not worth a write.
-      if (!copied && previous && now - previous.at < 3_600_000) return;
-      write((b) => b.put('history', quote.id, {
-        quote: snapshot(quote), at: now,
-        copies: (previous?.copies ?? 0) + (copied ? 1 : 0),
-        copiedAt: copied ? now : previous?.copiedAt ?? null,
-      }));
+      write(async (b) => {
+        const previous = latest.current.history[quote.id];
+        // One entry per quote. Re-seeing the same line within the hour is not worth a write.
+        if (!copied && previous && now - previous.at < 3_600_000) return;
+        await b.put('history', quote.id, {
+          quote: snapshot(quote), at: now,
+          copies: (previous?.copies ?? 0) + (copied ? 1 : 0),
+          copiedAt: copied ? now : previous?.copiedAt ?? null,
+        });
+      });
     };
     return {
       data, sync, isAdmin, timeZone,
       isFavorite: (id) => id in data.favorites,
       toggleFavorite: (quote) => {
-        const saved = quote.id in latest.current.favorites;
-        write((b) => (saved ? b.remove('favorites', quote.id) : b.put('favorites', quote.id, { quote: snapshot(quote), at: Date.now() })));
+        write((b) => (quote.id in latest.current.favorites
+          ? b.remove('favorites', quote.id)
+          : b.put('favorites', quote.id, { quote: snapshot(quote), at: Date.now() })));
       },
       recordSeen: (quote) => touch(quote, false),
       recordCopied: (quote) => touch(quote, true),

@@ -23,14 +23,13 @@ function Section({ id, title, hint, children }: { id?: string; title: string; hi
 
 const ZONES: string[] = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
 const SYNC = {
-  local: 'Saved on this device only.',
   connecting: 'Connecting to your saved data…',
   cloud: 'Favorites, history and settings are synced to your account.',
   blocked: 'Cloud sync is not available right now, so changes are saved on this device. If you run this site, publish the rules in firestore.rules.',
 };
 
 export function Settings() {
-  const { user, busy, signIn, signOut } = useAuth();
+  const { user, signOut } = useAuth();
   const { data, sync, isAdmin, setPreferences } = useUserData();
   const { quotes, feed, dataset } = useCatalog();
   const [theme, setTheme] = useTheme();
@@ -45,16 +44,13 @@ export function Settings() {
     <>
       <PageHeader title="Settings" />
       <Section title="Account" hint={SYNC[sync]}>
-        {user ? (
+        {user && (
           <div className="flex flex-wrap items-center gap-4">
             <Avatar account={user} size={52} />
             <div className="min-w-0 flex-1"><p className="font-semibold">{user.name}</p><p className="truncate text-sm text-soft">{user.email}</p></div>
             {isAdmin && <Link to="/manage/" className="btn btn-quiet">Manage quotes</Link>}
             <button className="btn btn-quiet" onClick={() => void signOut()}>Sign out</button>
           </div>
-        ) : (
-          <><button className="btn btn-solid" disabled={busy} onClick={() => void signIn()}>{busy ? 'Signing in…' : 'Sign in with Google'}</button>
-            <p className="mt-3 text-sm text-soft">What you have saved on this device moves into your account when you sign in.</p></>
         )}
       </Section>
       <Section title="Preferred categories" hint="The daily thought is chosen from these. Pick none to draw from everything.">

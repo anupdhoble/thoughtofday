@@ -24,7 +24,7 @@ function Logo() {
 }
 
 export function Layout() {
-  const { user, busy, signIn } = useAuth();
+  const { user } = useAuth();
   const { isAdmin } = useUserData();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -52,11 +52,7 @@ export function Layout() {
         <div className="flex items-center gap-0.5">
           <button className="icon-btn" aria-label="Search" onClick={() => navigate('/explore/', { state: { focus: true } })}><Search size={19} /></button>
           <Link to="/settings/" className="icon-btn" aria-label="Settings"><Gear size={19} /></Link>
-          {user ? (
-            <Link to="/settings/" className="ml-2" aria-label={`Account: ${user.name}`}><Avatar account={user} size={34} /></Link>
-          ) : (
-            <button className="btn btn-quiet ml-2 min-h-9.5 px-4 text-sm" disabled={busy} onClick={() => void signIn()}>{busy ? 'Signing in…' : 'Sign in'}</button>
-          )}
+          {user && <Link to="/settings/" className="ml-2" aria-label={`Account: ${user.name}`}><Avatar account={user} size={34} /></Link>}
         </div>
       </header>
 
