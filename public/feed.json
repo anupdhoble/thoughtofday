@@ -1,6 +1,85 @@
 {
- "updatedAt": "2026-12-22T07:10:59.926Z",
+ "updatedAt": "2026-12-22T07:24:46.599Z",
  "quotes": [
+  {
+   "id": "z-1197qoh1blnd63",
+   "text": "Optimism is the faith that leads to achievement. Nothing can be done without hope and confidence.",
+   "author": "Helen Keller",
+   "category": "Leadership",
+   "tags": [
+    "Self-Belief",
+    "Optimism"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:24:46.598Z"
+  },
+  {
+   "id": "z-xhytnae1plvw",
+   "text": "There is no excuse for not trying.",
+   "author": "Barack Obama",
+   "category": "Accountability",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:24:46.598Z"
+  },
+  {
+   "id": "z-1ygzwtl1ms9i7j",
+   "text": "Reflect upon your present blessings of which every man has many - not on your past misfortunes, of which all men have some.",
+   "author": "Charles Dickens",
+   "category": "Human Nature",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:24:46.598Z"
+  },
+  {
+   "id": "z-llghb413xx6v2",
+   "text": "A flower falls, even though we love it; and a weed grows, even though we do not love it.",
+   "author": "Dogen",
+   "category": "Relationships",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:24:46.598Z"
+  },
+  {
+   "id": "z-1gse9qs2v77fi",
+   "text": "It's wise to tell the truth. It's even wiser to tell it kindly.",
+   "author": "Maxime Lagace",
+   "category": "Integrity",
+   "tags": [
+    "Wisdom"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:24:46.598Z"
+  },
+  {
+   "id": "z-14wtjl8109wmt",
+   "text": "A man who acquires the ability to take full possession of his own mind may take possession of anything else to which he is justly entitled.",
+   "author": "Andrew Carnegie",
+   "category": "Perspective",
+   "tags": [
+    "Human Nature"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:24:46.598Z"
+  },
   {
    "id": "z-9ixbf2287tsx",
    "text": "The chief cause of failure and unhappiness is trading what you want most for what you want right now.",
