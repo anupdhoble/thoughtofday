@@ -1,1 +1,81 @@
-{ "updatedAt": null, "quotes": [] }
+{
+ "updatedAt": "2026-12-22T07:10:59.926Z",
+ "quotes": [
+  {
+   "id": "z-9ixbf2287tsx",
+   "text": "The chief cause of failure and unhappiness is trading what you want most for what you want right now.",
+   "author": "Zig Ziglar",
+   "category": "Failure",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:10:59.925Z"
+  },
+  {
+   "id": "z-r5l3wstdr1fj",
+   "text": "Anger exceeding limits causes fear and excessive kindness eliminates respect.",
+   "author": "Euripides",
+   "category": "Courage",
+   "tags": [
+    "Empathy"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:10:59.925Z"
+  },
+  {
+   "id": "z-szofsluovs7k",
+   "text": "Inspire yourself to be great. Being good isn't good enough.",
+   "author": "Gurbaksh Chahal",
+   "category": "Self-Belief",
+   "tags": [
+    "Excellence"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:10:59.925Z"
+  },
+  {
+   "id": "z-1ahlrs731g2is",
+   "text": "When you judge another, you do not define them, you define yourself",
+   "author": "Wayne Dyer",
+   "category": "Self-Belief",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:10:59.925Z"
+  },
+  {
+   "id": "z-1xn21501fasyma",
+   "text": "None of us can change our yesterdays but all of us can change our tomorrows.",
+   "author": "Colin Powell",
+   "category": "Change",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:10:59.925Z"
+  },
+  {
+   "id": "z-1wj5sphhtb9ji",
+   "text": "Humans and prosperity never endure side by side for long.",
+   "author": "Herodotus",
+   "category": "Human Nature",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-22T07:10:59.925Z"
+  }
+ ]
+}

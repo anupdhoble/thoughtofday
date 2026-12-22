@@ -24,7 +24,7 @@ npm run build      # type-check and production build
 | [ZenQuotes](https://zenquotes.io/) | Called once a day by GitHub Actions, never by the browser. Its free tier asks for a link back, which is in the footer. | Unconfirmed |
 | Gemini (optional) | Runs in the same daily job, only if a key is set. | Verified, Paraphrase or AI-generated |
 
-The hosted Quotable API is not used because of its history of outages and expired certificates.
+Checked on 22 December 2026: `api.quotable.io` fails with an expired certificate, so the app uses its open data instead. ZenQuotes answers but sends no CORS header, which is why it is called from Actions. DummyJSON (CORS, 100 requests per window), FavQs and the community Quotable mirror also respond and are candidates for more sources.
 
 **How AI is kept honest.** The model gets a passage from a public-domain book and suggests lines. A suggestion is credited to the author only if the same whole sentences are found in that passage, and the book's wording is what gets published. Everything else is dropped or labelled as a paraphrase or as AI-generated.
 

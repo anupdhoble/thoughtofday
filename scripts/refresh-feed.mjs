@@ -15,6 +15,16 @@ const ZEN_PER_DAY = 6;
 
 const usable = (text) => fitsStatus(text) && isWorkSafe(text);
 
+/** One retry after a pause: a single dropped connection should not cost a day's quotes. */
+async function twice(action, pause = 8000) {
+  try {
+    return await action();
+  } catch {
+    await new Promise((done) => setTimeout(done, pause));
+    return action();
+  }
+}
+
 /** ZenQuotes: free without a key, attribution link required, ~50 quotes per call. */
 export async function fromZenQuotes(fetcher = fetch) {
   const res = await fetcher('https://zenquotes.io/api/quotes', { signal: AbortSignal.timeout(20_000) });
@@ -111,7 +121,7 @@ async function main() {
   const known = new Set([...library, ...feed.quotes].map((q) => normalize(q.text)));
   const incoming = [];
   try {
-    const zen = (await fromZenQuotes()).filter((q) => !known.has(normalize(q.text))).slice(0, ZEN_PER_DAY);
+    const zen = (await twice(() => fromZenQuotes())).filter((q) => !known.has(normalize(q.text))).slice(0, ZEN_PER_DAY);
     incoming.push(...zen);
     console.log(`ZenQuotes: ${zen.length} new`);
   } catch (error) {
@@ -119,7 +129,7 @@ async function main() {
   }
   if (process.env.GEMINI_API_KEY) {
     try {
-      const found = await fromBooks(library, process.env.GEMINI_API_KEY);
+      const found = await twice(() => fromBooks(library, process.env.GEMINI_API_KEY));
       incoming.push(...found);
       console.log(`Gemini: ${found.length} passed the checks`);
     } catch (error) {
