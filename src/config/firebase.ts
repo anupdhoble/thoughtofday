@@ -36,3 +36,12 @@ export const DATA_ROOT = 'dailyThought/app';
  * firestore.rules are published, because every request before that is refused.
  */
 export const OWNER_LIBRARY = env.VITE_OWNER_LIBRARY === 'on' || USE_EMULATORS;
+
+/**
+ * "What it means" calls Gemini through Firebase AI Logic, so no Gemini key is ever in the
+ * page. AI Logic requires App Check, which needs this public reCAPTCHA Enterprise site key.
+ * Without it the feature is off and its buttons are not shown.
+ */
+export const RECAPTCHA_SITE_KEY = (env.VITE_RECAPTCHA_SITE_KEY as string | undefined) ?? '';
+export const AI_ENABLED = RECAPTCHA_SITE_KEY !== '' || USE_EMULATORS;
+export const GEMINI_MODEL = (env.VITE_GEMINI_MODEL as string | undefined) || 'gemini-3.5-flash-lite';

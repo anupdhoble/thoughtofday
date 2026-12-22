@@ -55,6 +55,8 @@ jobs:
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
           VITE_OWNER_LIBRARY: ${{ vars.OWNER_LIBRARY }}
+          VITE_RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+          VITE_GEMINI_MODEL: ${{ vars.GEMINI_CHAT_MODEL }}
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with: { path: dist }

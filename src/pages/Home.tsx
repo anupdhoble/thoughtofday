@@ -4,6 +4,7 @@ import { Shuffle } from 'lucide-react';
 import { Hero } from '../components/Hero.tsx';
 import { QuoteCard, QuoteGrid, QuoteRow, thoughtPath } from '../components/QuoteCard.tsx';
 import { CopyButton, FavoriteButton } from '../components/actions.tsx';
+import { ExplainButton } from '../components/Explain.tsx';
 import { Rhythm } from '../components/Rhythm.tsx';
 import { dayNumber, seededOrder } from '../lib/daily.ts';
 import { creditLine } from '../lib/text.ts';
@@ -73,7 +74,7 @@ export function Home() {
                 <Link to={thoughtPath(q)} className="quote text-2xl leading-snug decoration-gold decoration-1 underline-offset-4 hover:underline sm:text-[1.75rem]">{q.text}</Link>
                 <p className="mt-1.5 shrink-0 text-sm text-soft md:mt-0 md:text-right">{creditLine(q)}</p>
               </div>
-              <div className="-mr-2.5 flex shrink-0"><FavoriteButton quote={q} /><CopyButton quote={q} /></div>
+              <div className="-mr-2.5 flex shrink-0"><ExplainButton quote={q} /><FavoriteButton quote={q} /><CopyButton quote={q} /></div>
             </li>
           ))}
         </ol>

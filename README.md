@@ -50,6 +50,16 @@ Until this is done, sign-in works but data stays on the device, and the app says
 ### 4. AI discovery (optional)
 Add a Gemini API key as the Actions **secret** `GEMINI_API_KEY`. Set the variable `GEMINI_MODEL` to use a model other than the default. Never give the key a `VITE_` name, because that would publish it.
 
+### 5. "What it means" with Gemini (optional)
+Each thought gets a lightbulb that opens an explanation and lets you ask follow-up questions. It uses [Firebase AI Logic](https://firebase.google.com/docs/ai-logic), so no Gemini key is in the page. The buttons stay hidden until this is done:
+
+1. Firebase console → **AI Logic** → Get started → choose the **Gemini Developer API** (it has a free tier).
+2. Google Cloud console, same project → reCAPTCHA → create a **website** key for the domain `anupdhoble.github.io`.
+3. Firebase console → **App Check** → Apps → register the web app with **reCAPTCHA Enterprise** and that key. Google requires App Check for AI Logic. Do not switch on enforcement for Firestore or Authentication unless the other app in this project is registered too.
+4. GitHub → Actions → Variables: add `RECAPTCHA_SITE_KEY` with the site key (it is public), then re-run the deploy.
+
+`GEMINI_CHAT_MODEL` changes the model. Keep the project on the Spark plan, or set a budget alert, if you want to be sure it stays free. The last 60 explanations are remembered on the device, and a dialog is limited to 8 questions.
+
 ## Data model
 
 Everything sits under one root so it cannot collide with the other app in the project:

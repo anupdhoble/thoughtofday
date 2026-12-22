@@ -1,4 +1,5 @@
 import { CoverArt, coverStyle } from '../components/CoverArt.tsx';
+import { fitsStatus } from '../lib/classify.ts';
 import { deviceTimeZone, localDate, pickDaily } from '../lib/daily.ts';
 import { LIBRARY } from '../providers/library.ts';
 import { useAuth } from '../state/AuthContext.tsx';
@@ -20,7 +21,7 @@ export function Login() {
   const { restoring, busy, signIn } = useAuth();
   useTheme();
   const date = localDate(new Date(), deviceTimeZone());
-  const quote = pickDaily(LIBRARY, date)!;
+  const quote = pickDaily(LIBRARY.filter((q) => fitsStatus(q.text)), date)!;
   return (
     <main style={coverStyle(date)} className="cover relative isolate flex min-h-dvh flex-col overflow-hidden">
       <CoverArt date={date} />

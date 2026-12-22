@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
+import { ExplainProvider } from './components/Explain.tsx';
 import { Layout } from './components/Layout.tsx';
 import { AuthProvider, useAuth } from './state/AuthContext.tsx';
 import { CatalogProvider } from './state/CatalogContext.tsx';
@@ -32,6 +33,7 @@ export function App() {
           <RequireSignIn>
           <UserDataProvider>
             <CatalogProvider>
+              <ExplainProvider>
               <Suspense>
                 <Routes>
                   <Route element={<Layout />}>
@@ -47,6 +49,7 @@ export function App() {
                   </Route>
                 </Routes>
               </Suspense>
+              </ExplainProvider>
             </CatalogProvider>
           </UserDataProvider>
           </RequireSignIn>

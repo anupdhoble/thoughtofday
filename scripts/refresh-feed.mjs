@@ -52,7 +52,7 @@ const SCHEMA = {
 };
 
 export async function askGemini(chapter, book, key, fetcher = fetch) {
-  const model = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const prompt = `Below is part of "${book.work}" by ${book.author}, a public-domain book.
 Return three things for a page of short, thoughtful lines suited to a workplace status message:
 1. excerpts: up to 5 complete sentences copied exactly from the text, 30 to 160 characters, that make sense on their own.

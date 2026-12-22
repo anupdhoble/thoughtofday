@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { creditLine } from '../lib/text.ts';
 import type { Quote } from '../types.ts';
 import { CopyButton, FavoriteButton } from './actions.tsx';
+import { ExplainButton } from './Explain.tsx';
 import { AttributionBadge } from './AttributionBadge.tsx';
 
 export const thoughtPath = (q: Quote): string => `/thought/?id=${encodeURIComponent(q.id)}`;
@@ -36,6 +37,7 @@ export function QuoteCard({ quote, note, actions }: { quote: Quote; note?: React
         </div>
         <div className="-mr-2.5 -mb-2 flex shrink-0">
           {actions}
+          <ExplainButton quote={quote} />
           <FavoriteButton quote={quote} />
           <CopyButton quote={quote} />
         </div>
@@ -53,6 +55,7 @@ export function QuoteRow({ quote }: { quote: Quote }) {
         <p className="mt-1.5 text-sm text-soft">{creditLine(quote)}</p>
       </div>
       <div className="-mt-1.5 -mr-2.5 flex shrink-0">
+        <ExplainButton quote={quote} />
         <FavoriteButton quote={quote} />
         <CopyButton quote={quote} />
       </div>

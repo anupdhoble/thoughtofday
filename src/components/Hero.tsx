@@ -5,6 +5,7 @@ import { creditLine } from '../lib/text.ts';
 import type { Quote } from '../types.ts';
 import { AttributionBadge } from './AttributionBadge.tsx';
 import { FavoriteButton, useCopyQuote } from './actions.tsx';
+import { ExplainButton } from './Explain.tsx';
 import { CoverArt, coverStyle } from './CoverArt.tsx';
 import { categoryPath, thoughtPath } from './QuoteCard.tsx';
 
@@ -52,7 +53,8 @@ export function Hero({ date, quote, isDaily, onNext, onReset }: Props) {
           </button>
           <button className="btn btn-quiet flex-1 sm:min-h-13 sm:flex-none" onClick={() => void copy(quote, 'quote')}>Quote only</button>
           <FavoriteButton quote={quote} label className="btn btn-quiet flex-1 sm:min-h-13 sm:flex-none" />
-          <button className="btn btn-quiet w-full sm:min-h-13 sm:w-auto" onClick={onNext}>Next thought <ArrowRight size={17} aria-hidden /></button>
+          <ExplainButton quote={quote} label className="btn btn-quiet flex-1 sm:min-h-13 sm:flex-none" />
+          <button className="btn btn-quiet flex-1 sm:min-h-13 sm:flex-none" onClick={onNext}>Next thought <ArrowRight size={17} aria-hidden /></button>
           {!isDaily && <button className="btn btn-quiet w-full sm:min-h-13 sm:w-auto" onClick={onReset}><RotateCcw size={16} aria-hidden /> Back to today’s</button>}
         </div>
       </div>

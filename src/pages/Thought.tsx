@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { Copy, ExternalLink } from 'lucide-react';
 import { ATTRIBUTION, AttributionBadge } from '../components/AttributionBadge.tsx';
 import { FavoriteButton, useCopyQuote } from '../components/actions.tsx';
+import { ExplainButton } from '../components/Explain.tsx';
 import { Empty, Loading } from '../components/Page.tsx';
 import { QuoteCard, QuoteGrid, categoryPath } from '../components/QuoteCard.tsx';
 import { creditLine } from '../lib/text.ts';
@@ -54,6 +55,7 @@ export function Thought() {
         <div className="mt-8 flex flex-wrap gap-2.5">
           <button className="btn btn-solid" onClick={() => void copy(quote, 'author')}><Copy size={17} aria-hidden /> Copy to Teams</button>
           <button className="btn btn-quiet" onClick={() => void copy(quote, 'quote')}>Quote only</button>
+          <ExplainButton quote={quote} label className="btn btn-quiet" />
           <FavoriteButton quote={quote} label className="btn btn-quiet" />
         </div>
         <dl className="mt-10 grid gap-x-8 gap-y-4 border-t border-line pt-6 text-[0.9375rem] sm:grid-cols-[8rem_1fr]">
