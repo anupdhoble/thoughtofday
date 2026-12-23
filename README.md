@@ -73,7 +73,7 @@ dailyThought/app/users/{uid}/personalQuotes/{id}
 dailyThought/app/users/{uid}/preferences/{main|activity}
 ```
 
-The app opens on a sign-in page (`src/pages/Login.tsx`) and shows nothing else until someone signs in with Google. Any Google account is accepted. This is a front door, not a lock on the quotes themselves: they are public files. Private data is protected by the Firestore rules.
+The app opens on a sign-in page (`src/pages/Login.tsx`) and shows nothing else until someone signs in with Google or with an email and password. Anyone can create an account. Accounts are shared with the other app in the same Firebase project. This is a front door, not a lock on the quotes themselves: they are public files. Private data is protected by the Firestore rules.
 
 If Firestore is unavailable, data is kept in local storage and moves into the account later.
 

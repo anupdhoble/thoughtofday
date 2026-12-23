@@ -1,8 +1,9 @@
 // Loaded on demand (see AuthContext), so the first paint never waits for Firebase.
 import { getApps, initializeApp } from 'firebase/app';
 import {
-  GoogleAuthProvider, browserLocalPersistence, connectAuthEmulator, getAuth, onAuthStateChanged,
-  setPersistence, signInWithCredential, signInWithPopup, signOut, type User,
+  GoogleAuthProvider, browserLocalPersistence, connectAuthEmulator,
+  createUserWithEmailAndPassword, getAuth, onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail, setPersistence,
+  signInWithCredential, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile, type User,
 } from 'firebase/auth';
 import { USE_EMULATORS, firebaseConfig } from '../config/firebase.ts';
 
@@ -27,7 +28,23 @@ export async function googleSignIn(): Promise<void> {
   await signInWithPopup(auth, provider);
 }
 
-export const googleSignOut = (): Promise<void> => signOut(auth);
+export async function emailSignIn(email: string, password: string): Promise<void> {
+  await setPersistence(auth, browserLocalPersistence);
+  await signInWithEmailAndPassword(auth, email, password);
+}
+
+export async function emailSignUp(name: string, email: string, password: string): Promise<User> {
+  await setPersistence(auth, browserLocalPersistence);
+  const { user } = await createUserWithEmailAndPassword(auth, email, password);
+  // The account exists from here on, so a failure below must not look like a failed sign-up.
+  await updateProfile(user, { displayName: name }).catch(() => undefined);
+  void sendEmailVerification(user).catch(() => undefined);
+  return user;
+}
+
+export const sendReset = (email: string): Promise<void> => sendPasswordResetEmail(auth, email);
+
+export const endSession = (): Promise<void> => signOut(auth);
 
 export async function startAnalytics(): Promise<void> {
   if (!('measurementId' in firebaseConfig) || USE_EMULATORS) return;
