@@ -13,6 +13,7 @@ import { Favorites } from './pages/Favorites.tsx';
 import { History } from './pages/History.tsx';
 import { Settings } from './pages/Settings.tsx';
 import { Thought } from './pages/Thought.tsx';
+import { Wallpaper } from './pages/Wallpaper.tsx';
 import { Login } from './pages/Login.tsx';
 import { NotFound } from './pages/NotFound.tsx';
 
@@ -44,6 +45,7 @@ export function App() {
                     <Route path="history" element={<History />} />
                     <Route path="settings" element={<Settings />} />
                     <Route path="thought" element={<Thought />} />
+                    <Route path="wallpaper" element={<Wallpaper />} />
                     <Route path="manage" element={<Manage />} />
                     <Route path="*" element={<NotFound />} />
                   </Route>

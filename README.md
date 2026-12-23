@@ -60,6 +60,9 @@ Each thought gets a lightbulb that opens an explanation and lets you ask follow-
 
 `GEMINI_CHAT_MODEL` changes the model. Keep the project on the Spark plan, or set a budget alert, if you want to be sure it stays free. The last 60 explanations are remembered on the device, and a dialog is limited to 8 questions.
 
+## Wallpaper
+The Wallpaper page draws a thought at the screen's own size, in the browser. It downloads one PNG, or a zip of 30 for the Windows slideshow background, which changes the picture daily without any script or extra software.
+
 ## Data model
 
 Everything sits under one root so it cannot collide with the other app in the project:

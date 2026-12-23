@@ -50,3 +50,24 @@ export function pickDaily(pool: Quote[], date: string, recent: ReadonlySet<strin
   }
   return order[start];
 }
+
+/** The daily line always has a known author, whatever the reader's filter allows. */
+export function dailyCandidates(pool: Quote[]): Quote[] {
+  const credited = pool.filter((q) => q.author && (q.attribution === 'verified' || q.attribution === 'uncertain'));
+  return credited.length ? credited : pool;
+}
+
+/** Today's thought followed by those of the coming days, without repeats. */
+export function upcoming(pool: Quote[], today: string, first: Quote, days: number, shown: Iterable<string> = []): Quote[] {
+  const candidates = dailyCandidates(pool);
+  const used = new Set([...shown, first.id]);
+  const list = [first];
+  for (let i = 1; i < days; i++) {
+    const date = new Date((dayNumber(today) + i) * 86_400_000).toISOString().slice(0, 10);
+    const quote = pickDaily(candidates, date, used);
+    if (!quote || list.some((q) => q.id === quote.id)) break;
+    used.add(quote.id);
+    list.push(quote);
+  }
+  return list;
+}

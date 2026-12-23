@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { Copy, ExternalLink } from 'lucide-react';
+import { Copy, ExternalLink, Monitor } from 'lucide-react';
 import { ATTRIBUTION, AttributionBadge } from '../components/AttributionBadge.tsx';
 import { FavoriteButton, useCopyQuote } from '../components/actions.tsx';
 import { ExplainButton } from '../components/Explain.tsx';
 import { Empty, Loading } from '../components/Page.tsx';
-import { QuoteCard, QuoteGrid, categoryPath } from '../components/QuoteCard.tsx';
+import { QuoteCard, QuoteGrid, categoryPath, wallpaperPath } from '../components/QuoteCard.tsx';
 import { creditLine } from '../lib/text.ts';
 import { authorDetails } from '../providers/registry.ts';
 import type { AuthorDetails } from '../providers/types.ts';
@@ -57,6 +57,7 @@ export function Thought() {
           <button className="btn btn-quiet" onClick={() => void copy(quote, 'quote')}>Quote only</button>
           <ExplainButton quote={quote} label className="btn btn-quiet" />
           <FavoriteButton quote={quote} label className="btn btn-quiet" />
+          <Link to={wallpaperPath(quote)} className="btn btn-quiet"><Monitor size={17} aria-hidden /> Wallpaper</Link>
         </div>
         <dl className="mt-10 grid gap-x-8 gap-y-4 border-t border-line pt-6 text-[0.9375rem] sm:grid-cols-[8rem_1fr]">
           <dt className="text-soft">Attribution</dt>

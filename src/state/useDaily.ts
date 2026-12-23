@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fitsStatus } from '../lib/classify.ts';
-import { localDate, msUntilNextDay, pickDaily } from '../lib/daily.ts';
+import { dailyCandidates, localDate, msUntilNextDay, pickDaily } from '../lib/daily.ts';
 import { load, save } from '../lib/storage.ts';
 import type { Quote } from '../types.ts';
 import { useCatalog } from './CatalogContext.tsx';
@@ -45,10 +45,8 @@ export function useDaily() {
     const log = load<DailyRecord[]>(LOG, []);
     const cached = log.find((r) => r.date === today && r.key === key);
     if (cached) return cached.quote;
-    // The daily line always has a known author, whatever the reader's filter allows.
-    const candidates = pool.filter((q) => q.author && (q.attribution === 'verified' || q.attribution === 'uncertain'));
     const recent = new Set(log.filter((r) => r.date !== today).map((r) => r.quote.id));
-    const quote = pickDaily(candidates.length ? candidates : pool, today, recent)!;
+    const quote = pickDaily(dailyCandidates(pool), today, recent)!;
     if (sync !== 'connecting') save(LOG, [{ date: today, key, quote }, ...log.filter((r) => r.date !== today)].slice(0, 90));
     return quote;
   }, [today, key, pool, sync]);

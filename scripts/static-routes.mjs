@@ -2,7 +2,7 @@
 // and refreshes answer 200; 404.html covers everything else.
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 
-const ROUTES = ['explore', 'categories', 'favorites', 'history', 'settings', 'thought', 'manage'];
+const ROUTES = ['explore', 'categories', 'favorites', 'history', 'settings', 'thought', 'wallpaper', 'manage'];
 for (const route of ROUTES) {
   mkdirSync(`dist/${route}`, { recursive: true });
   copyFileSync('dist/index.html', `dist/${route}/index.html`);

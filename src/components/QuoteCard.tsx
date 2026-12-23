@@ -6,6 +6,7 @@ import { CopyButton, FavoriteButton } from './actions.tsx';
 import { ExplainButton } from './Explain.tsx';
 import { AttributionBadge } from './AttributionBadge.tsx';
 
+export const wallpaperPath = (q: Quote): string => `/wallpaper/?id=${encodeURIComponent(q.id)}`;
 export const thoughtPath = (q: Quote): string => `/thought/?id=${encodeURIComponent(q.id)}`;
 export const categoryPath = (name: string): string => `/explore/?category=${encodeURIComponent(name)}`;
 
