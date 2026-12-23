@@ -3,7 +3,8 @@ import { useSearchParams } from 'react-router';
 import { Download, Images } from 'lucide-react';
 import { PageHeader } from '../components/Page.tsx';
 import { dayNumber, upcoming } from '../lib/daily.ts';
-import { download, drawWallpaper, loadFonts, makeImage, makePack, screenSize, type Sheet, type Tone } from '../lib/wallpaper.ts';
+import { load, save } from '../lib/storage.ts';
+import { DESIGNS, download, drawScene, drawWallpaper, loadFonts, makeImage, makePack, screenSize, type Design, type Sheet, type Style, type Tone } from '../lib/wallpaper.ts';
 import { useCatalog } from '../state/CatalogContext.tsx';
 import { useToast } from '../state/ToastContext.tsx';
 import { useDaily, usePool } from '../state/useDaily.ts';
@@ -12,6 +13,26 @@ import type { Quote } from '../types.ts';
 
 const DAYS = 30;
 const sheet = (quote: Quote, seed: string): Sheet => ({ quote, seed, note: quote.attribution === 'uncertain' ? 'unconfirmed credit' : '' });
+
+const KEY = 'wallpaper';
+function savedStyle(): Style {
+  const saved = load<Partial<Style>>(KEY, {});
+  return {
+    design: DESIGNS.some((d) => d.id === saved.design) ? saved.design! : 'hills',
+    tone: saved.tone === 'light' || saved.tone === 'dark' ? saved.tone : document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+  };
+}
+
+function DesignButton({ id, name, tone, seed, chosen, onChoose }: { id: Design; name: string; tone: Tone; seed: string; chosen: boolean; onChoose(): void }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { drawScene(canvas.current!, seed, { design: id, tone }); }, [id, tone, seed]);
+  return (
+    <button aria-pressed={chosen} onClick={onChoose} className="group w-28 shrink-0 text-sm sm:w-32">
+      <canvas ref={canvas} aria-hidden width={384} height={216} className="w-full rounded-xl border border-line outline-offset-2 group-aria-pressed:outline-2 group-aria-pressed:outline-gold" />
+      <span className="mt-1.5 block group-aria-pressed:font-semibold">{name}</span>
+    </button>
+  );
+}
 
 export function Wallpaper() {
   const [params] = useSearchParams();
@@ -22,17 +43,18 @@ export function Wallpaper() {
   const pool = usePool();
   const toast = useToast();
   const quote = find(id) ?? data.favorites[id]?.quote ?? data.history[id]?.quote ?? data.personalQuotes[id]?.quote ?? daily;
-  const [tone, setTone] = useState<Tone>(() => (document.documentElement.classList.contains('dark') ? 'dark' : 'light'));
+  const [style, setStyle] = useState(savedStyle);
+  const choose = (change: Partial<Style>) => { const next = { ...style, ...change }; setStyle(next); save(KEY, next); };
   const [working, setWorking] = useState('');
   const canvas = useRef<HTMLCanvasElement>(null);
   const size = useMemo(screenSize, []);
   const one = useMemo(() => sheet(quote, today), [quote, today]);
 
   useEffect(() => {
-    const draw = () => { if (canvas.current) drawWallpaper(canvas.current, one.quote, one.seed, tone, one.note); };
+    const draw = () => { if (canvas.current) drawWallpaper(canvas.current, one.quote, one.seed, style, one.note); };
     draw();
     void loadFonts().then(draw);
-  }, [one, tone]);
+  }, [one, style]);
 
   const run = async (label: string, name: string, make: () => Promise<Blob>) => {
     setWorking(label);
@@ -48,7 +70,7 @@ export function Wallpaper() {
   };
   const pack = () => {
     const sheets = upcoming(pool, today, daily, DAYS).map((q, i) => sheet(q, new Date((dayNumber(today) + i) * 86_400_000).toISOString().slice(0, 10)));
-    return makePack(sheets, tone, (n) => setWorking(`Drawing ${n} of ${sheets.length}…`));
+    return makePack(sheets, style, (n) => setWorking(`Drawing ${n} of ${sheets.length}…`));
   };
 
   return (
@@ -56,11 +78,14 @@ export function Wallpaper() {
       <PageHeader title="Wallpaper" />
       <canvas ref={canvas} role="img" aria-label={`Wallpaper preview: ${quote.text}`} width={1600} height={Math.round((1600 * size.height) / size.width)}
         className="mx-auto max-h-[70dvh] max-w-full rounded-2xl border border-line" />
-      <div className="mt-6 flex flex-wrap items-center gap-2.5">
-        <button className="btn btn-solid" disabled={!!working} onClick={() => void run('Drawing…', `thought-${today}.png`, () => makeImage(one, tone))}><Download size={17} aria-hidden /> Download this one</button>
+      <div role="group" aria-label="Wallpaper design" className="no-scrollbar -mx-2 mt-5 flex gap-3 overflow-x-auto p-2">
+        {DESIGNS.map((d) => <DesignButton key={d.id} {...d} tone={style.tone} seed={today} chosen={style.design === d.id} onChoose={() => choose({ design: d.id })} />)}
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+        <button className="btn btn-solid" disabled={!!working} onClick={() => void run('Drawing…', `thought-${today}.png`, () => makeImage(one, style))}><Download size={17} aria-hidden /> Download this one</button>
         <button className="btn btn-quiet" disabled={!!working} onClick={() => void run('Drawing…', 'daily-thought-wallpapers.zip', pack)}><Images size={17} aria-hidden /> Download {DAYS} days</button>
         <div className="flex gap-2" role="group" aria-label="Wallpaper colours">
-          {(['light', 'dark'] as Tone[]).map((t) => <button key={t} className="chip" aria-pressed={tone === t} onClick={() => setTone(t)}>{t === 'light' ? 'Light' : 'Dark'}</button>)}
+          {(['light', 'dark'] as Tone[]).map((t) => <button key={t} className="chip" aria-pressed={style.tone === t} onClick={() => choose({ tone: t })}>{t === 'light' ? 'Light' : 'Dark'}</button>)}
         </div>
         <p role="status" className="text-sm text-soft">{working}</p>
       </div>
