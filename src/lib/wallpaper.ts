@@ -4,8 +4,8 @@ import { creditLine, hash } from './text.ts';
 
 export type Tone = 'light' | 'dark';
 const INK: Record<Tone, string> = { light: '#24211c', dark: '#f1eadc' };
-/** Signed on every wallpaper. "Made by" keeps it from reading as the quote's author. */
-export const SIGNATURE = { name: 'Made by Anup Dhoble', url: 'anupdhoble.github.io/thoughtofday' };
+/** Signed quietly in the corner of every wallpaper. */
+export const SIGNATURE = { name: 'Anup Dhoble', url: 'anupdhoble.github.io/thoughtofday' };
 const SERIF = '"Newsreader Variable", Georgia, serif';
 const SANS = '"Instrument Sans Variable", system-ui, sans-serif';
 
@@ -93,45 +93,22 @@ export function drawWallpaper(canvas: HTMLCanvasElement, quote: Quote, seed: str
   drawSignature(ctx, w, h);
 }
 
-/** A bookmark and two short lines on a dark tag, so it stays readable over any ridge. */
+/** Two plain white lines, clear of the Windows taskbar or a phone's dock. */
 function drawSignature(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const wide = w >= h;
-  const size = Math.min(w, h) * (wide ? 0.0165 : 0.029);
-  const pad = size * 0.85;
-  const mark = size * 1.05;
-  const nameFont = `600 ${size}px ${SANS}`;
-  const urlFont = `400 ${size}px ${SANS}`;
-  ctx.font = nameFont;
-  const nameWidth = ctx.measureText(SIGNATURE.name).width;
-  ctx.font = urlFont;
-  const text = Math.max(nameWidth, ctx.measureText(SIGNATURE.url).width);
-  const [bw, bh] = [pad * 3 + mark + text, pad * 2 + size * 2.2];
-  // Clear of the Windows taskbar, or of the dock on a phone.
-  const x = wide ? w * 0.97 - bw : (w - bw) / 2;
-  const y = h * (wide ? 0.935 : 0.88) - bh;
-
+  const size = Math.min(w, h) * (wide ? 0.021 : 0.036);
+  const x = wide ? w * 0.97 : w / 2;
+  const y = h * (wide ? 0.925 : 0.87);
   ctx.save();
-  ctx.globalAlpha = 0.88;
-  ctx.fillStyle = '#171613';
-  ctx.beginPath();
-  ctx.roundRect(x, y, bw, bh, size * 0.7);
-  ctx.fill();
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = '#dcb05a';
-  const [mx, my, mh] = [x + pad, y + pad, size * 2.1];
-  ctx.beginPath();
-  ctx.moveTo(mx, my);
-  ctx.lineTo(mx + mark, my);
-  ctx.lineTo(mx + mark, my + mh);
-  ctx.lineTo(mx + mark / 2, my + mh - mark * 0.45);
-  ctx.lineTo(mx, my + mh);
-  ctx.fill();
-  ctx.fillStyle = '#f4efe4';
-  const tx = mx + mark + pad;
-  ctx.font = nameFont;
-  ctx.fillText(SIGNATURE.name, tx, y + pad + size * 0.8);
-  ctx.font = urlFont;
-  ctx.fillText(SIGNATURE.url, tx, y + pad + size * 2.08);
+  ctx.textAlign = wide ? 'right' : 'center';
+  ctx.fillStyle = '#ffffff';
+  // A faint shadow keeps white readable where a light wallpaper's hills are pale.
+  ctx.shadowColor = 'rgb(30 24 14 / 0.55)';
+  ctx.shadowBlur = size * 0.5;
+  ctx.font = `600 ${size}px ${SANS}`;
+  ctx.fillText(SIGNATURE.name, x, y - size * 0.95);
+  ctx.font = `400 ${size * 0.66}px ${SANS}`;
+  ctx.fillText(SIGNATURE.url, x, y);
   ctx.restore();
 }
 
