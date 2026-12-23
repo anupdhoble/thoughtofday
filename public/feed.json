@@ -1,6 +1,86 @@
 {
- "updatedAt": "2026-12-22T07:24:46.599Z",
+ "updatedAt": "2026-12-23T07:19:05.876Z",
  "quotes": [
+  {
+   "id": "z-1xt6lik6dds4d",
+   "text": "We never know the love of a parent till we become parents ourselves.",
+   "author": "Henry Ward Beecher",
+   "category": "Relationships",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-23T07:19:05.875Z"
+  },
+  {
+   "id": "z-82uoa21y2u8b3",
+   "text": "The present moment is filled with joy and happiness. If you are attentive, you will see it.",
+   "author": "Thich Nhat Hanh",
+   "category": "Mindfulness",
+   "tags": [
+    "Happiness",
+    "Perspective"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-23T07:19:05.875Z"
+  },
+  {
+   "id": "z-1nlg0lkcm8t1k",
+   "text": "Success is a poor teacher.",
+   "author": "Robert Kiyosaki",
+   "category": "Continuous Learning",
+   "tags": [
+    "Success"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-23T07:19:05.875Z"
+  },
+  {
+   "id": "z-cyix7b1tcsh3o",
+   "text": "Difficult and meaningful will always bring more satisfaction than easy and meaningless.",
+   "author": "Maxime Lagace",
+   "category": "Resilience",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-23T07:19:05.875Z"
+  },
+  {
+   "id": "z-1p8p6ewp2ld6k",
+   "text": "Leaders think and talk about solutions. Followers think and talk about the problems.",
+   "author": "Brian Tracy",
+   "category": "Leadership",
+   "tags": [
+    "Problem Solving",
+    "Communication"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-23T07:19:05.875Z"
+  },
+  {
+   "id": "z-1sbwedbp80bpw",
+   "text": "The decisions of our past are the architects of our present.",
+   "author": "Dan Brown",
+   "category": "Decision Making",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-23T07:19:05.875Z"
+  },
   {
    "id": "z-1197qoh1blnd63",
    "text": "Optimism is the faith that leads to achievement. Nothing can be done without hope and confidence.",
