@@ -1,6 +1,83 @@
 {
- "updatedAt": "2026-12-23T07:19:05.876Z",
+ "updatedAt": "2026-12-24T07:28:52.447Z",
  "quotes": [
+  {
+   "id": "z-5724peqqfnv6",
+   "text": "The opposite of courage in our society is not cowardice... it is conformity.",
+   "author": "Earl Nightingale",
+   "category": "Courage",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-24T07:28:52.446Z"
+  },
+  {
+   "id": "z-13wnqbxq4cquo",
+   "text": "The future belongs to those who believe in the beauty of their dreams.",
+   "author": "Colin R. Davis",
+   "category": "Self-Belief",
+   "tags": [
+    "Optimism",
+    "Motivation"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-24T07:28:52.446Z"
+  },
+  {
+   "id": "z-dvn2lf1vfti8o",
+   "text": "Time is more valuable than money. You can get more money, but you cannot get more time.",
+   "author": "Jim Rohn",
+   "category": "Time",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-24T07:28:52.446Z"
+  },
+  {
+   "id": "z-1b6dhjx1poeyca",
+   "text": "When you believe in a thing, believe in it all the way, implicitly and unquestionable.",
+   "author": "Walt Disney",
+   "category": "Self-Belief",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-24T07:28:52.446Z"
+  },
+  {
+   "id": "z-13589f9c2pfb6",
+   "text": "By changing nothing, nothing changes.",
+   "author": "Celestine Chua",
+   "category": "Change",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-24T07:28:52.446Z"
+  },
+  {
+   "id": "z-e48cht175h4yg",
+   "text": "Love is the energy of life.",
+   "author": "Robert Browning",
+   "category": "Relationships",
+   "tags": [
+    "Life Philosophy"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-24T07:28:52.446Z"
+  },
   {
    "id": "z-1xt6lik6dds4d",
    "text": "We never know the love of a parent till we become parents ourselves.",
