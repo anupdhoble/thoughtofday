@@ -1,6 +1,87 @@
 {
- "updatedAt": "2026-12-24T07:28:52.447Z",
+ "updatedAt": "2026-12-25T07:43:37.288Z",
  "quotes": [
+  {
+   "id": "z-qmd7od1v4e2ok",
+   "text": "Happiness is a choice, not a result. Nothing will make you happy until you choose to be happy.",
+   "author": "Ralph Marston",
+   "category": "Decision Making",
+   "tags": [
+    "Happiness"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-25T07:43:37.287Z"
+  },
+  {
+   "id": "z-1qyznpbybpv1p",
+   "text": "Learn only how to avoid seeking for and attaching yourselves to anything.",
+   "author": "Huang Po",
+   "category": "Continuous Learning",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-25T07:43:37.287Z"
+  },
+  {
+   "id": "z-1hfmbk0hsgee6",
+   "text": "Sometimes your joy is the source of your smile, but sometimes your smile can be the source of your joy.",
+   "author": "Thich Nhat Hanh",
+   "category": "Happiness",
+   "tags": [
+    "Positive Thinking"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-25T07:43:37.287Z"
+  },
+  {
+   "id": "z-1atzewh193noxo",
+   "text": "Once a decision was made, I didn't worry about it afterward.",
+   "author": "Harry S. Truman",
+   "category": "Decision Making",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-25T07:43:37.287Z"
+  },
+  {
+   "id": "z-ifv70u1v2t5c5",
+   "text": "If you have only one smile in you give it to the people you love.",
+   "author": "Maya Angelou",
+   "category": "Relationships",
+   "tags": [
+    "Positive Thinking",
+    "Human Nature"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-25T07:43:37.287Z"
+  },
+  {
+   "id": "z-1tn8cdc13bg3bm",
+   "text": "There are no mistakes in life, only lessons.",
+   "author": "Robin Sharma",
+   "category": "Failure",
+   "tags": [
+    "Life Philosophy"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-25T07:43:37.287Z"
+  },
   {
    "id": "z-5724peqqfnv6",
    "text": "The opposite of courage in our society is not cowardice... it is conformity.",
