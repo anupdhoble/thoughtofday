@@ -1,6 +1,80 @@
 {
- "updatedAt": "2026-12-25T07:43:37.288Z",
+ "updatedAt": "2026-12-26T07:20:26.304Z",
  "quotes": [
+  {
+   "id": "z-jzeb2o179k7pz",
+   "text": "To understand the heart and mind of a person, look not at what he has already achieved, but at what he aspires to.",
+   "author": "Kahlil Gibran",
+   "category": "Success",
+   "tags": [
+    "Perspective"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-26T07:20:26.303Z"
+  },
+  {
+   "id": "z-ly12g918ixatg",
+   "text": "When you can't make them see the light, make them feel the heat.",
+   "author": "Ronald Reagan",
+   "category": "Perspective",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-26T07:20:26.303Z"
+  },
+  {
+   "id": "z-earf7g11vr3ho",
+   "text": "The least deviation from truth will be multiplied later.",
+   "author": "Aristotle",
+   "category": "Integrity",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-26T07:20:26.303Z"
+  },
+  {
+   "id": "z-1gdzcrn1o9iypk",
+   "text": "No matter how qualified or deserving we are, we will never reach a better life until we can imagine it for ourselves and allow ourselves to have it.",
+   "author": "Richard Bach",
+   "category": "Life Philosophy",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-26T07:20:26.303Z"
+  },
+  {
+   "id": "z-14rc4s31mvk71k",
+   "text": "Make your life a mission - not an intermission.",
+   "author": null,
+   "category": "Life Philosophy",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-26T07:20:26.303Z"
+  },
+  {
+   "id": "z-1kypqe3j1kypg",
+   "text": "Associate with people who are likely to improve you.",
+   "author": "Seneca",
+   "category": "Human Nature",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-26T07:20:26.303Z"
+  },
   {
    "id": "z-qmd7od1v4e2ok",
    "text": "Happiness is a choice, not a result. Nothing will make you happy until you choose to be happy.",
