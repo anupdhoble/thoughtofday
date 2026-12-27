@@ -1,6 +1,84 @@
 {
- "updatedAt": "2026-12-26T07:20:26.304Z",
+ "updatedAt": "2026-12-27T07:20:00.358Z",
  "quotes": [
+  {
+   "id": "z-17pyhrfpkxyre",
+   "text": "Wisdom is doing now what you are going to be happy with later on.",
+   "author": "Joyce Meyer",
+   "category": "Happiness",
+   "tags": [
+    "Wisdom"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-27T07:20:00.357Z"
+  },
+  {
+   "id": "z-dimj0gqyql8x",
+   "text": "Everything that is made beautiful and fair and lovely is made for the eye of one who sees.",
+   "author": "Rumi",
+   "category": "Perspective",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-27T07:20:00.357Z"
+  },
+  {
+   "id": "z-1r85la1tw6mdn",
+   "text": "Hope is not a strategy. Luck is not a factor. Fear is not an option.",
+   "author": "James Cameron",
+   "category": "Courage",
+   "tags": [
+    "Optimism"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-27T07:20:00.357Z"
+  },
+  {
+   "id": "z-1jx0mnid9ux4g",
+   "text": "The only time you run out of chances is when you stop taking them.",
+   "author": null,
+   "category": "Time",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-27T07:20:00.357Z"
+  },
+  {
+   "id": "z-ez1ketzw127y",
+   "text": "I alone cannot change the world, but I can cast a stone across the waters to create many ripples.",
+   "author": "Mother Teresa",
+   "category": "Creativity",
+   "tags": [
+    "Change"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-27T07:20:00.357Z"
+  },
+  {
+   "id": "z-hbjzvvdyvxlk",
+   "text": "Keep your eyes on the goal, and just keep taking the next step towards completing it.",
+   "author": "John Carmack",
+   "category": "Success",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-27T07:20:00.357Z"
+  },
   {
    "id": "z-jzeb2o179k7pz",
    "text": "To understand the heart and mind of a person, look not at what he has already achieved, but at what he aspires to.",
