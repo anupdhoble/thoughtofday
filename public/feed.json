@@ -1,6 +1,83 @@
 {
- "updatedAt": "2026-12-27T07:20:00.358Z",
+ "updatedAt": "2026-12-28T08:15:15.795Z",
  "quotes": [
+  {
+   "id": "z-85sn48htd3ar",
+   "text": "Life is the art of drawing sufficient conclusions from insufficient premises.",
+   "author": "Samuel Butler",
+   "category": "Creativity",
+   "tags": [
+    "Life Philosophy"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-28T08:15:15.794Z"
+  },
+  {
+   "id": "z-11nqjw418egwm5",
+   "text": "Failure is a great teacher. If you're open to it every mistake has a lesson to offer.",
+   "author": "Oprah Winfrey",
+   "category": "Failure",
+   "tags": [
+    "Continuous Learning",
+    "Excellence"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-28T08:15:15.794Z"
+  },
+  {
+   "id": "z-1mxh2z71816y9l",
+   "text": "Human beings believe just as they breathe - in order to survive.",
+   "author": "Carlos Ruiz Zafon",
+   "category": "Human Nature",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-28T08:15:15.794Z"
+  },
+  {
+   "id": "z-1yaka3flvfa8m",
+   "text": "Why live an ordinary life, when you can live an extraordinary one.",
+   "author": "Tony Robbins",
+   "category": "Life Philosophy",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-28T08:15:15.794Z"
+  },
+  {
+   "id": "z-z91w30kug3dn",
+   "text": "It's just a bad day, not a bad life.",
+   "author": "Mary Engelbreit",
+   "category": "Life Philosophy",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-28T08:15:15.794Z"
+  },
+  {
+   "id": "z-1wqbg7fi4v54m",
+   "text": "Think progress, not perfection.",
+   "author": "Ryan Holiday",
+   "category": "Innovation",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-28T08:15:15.794Z"
+  },
   {
    "id": "z-17pyhrfpkxyre",
    "text": "Wisdom is doing now what you are going to be happy with later on.",
