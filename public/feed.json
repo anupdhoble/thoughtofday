@@ -1,6 +1,80 @@
 {
- "updatedAt": "2026-12-28T08:15:15.795Z",
+ "updatedAt": "2026-12-29T08:24:29.857Z",
  "quotes": [
+  {
+   "id": "z-hh3i3f1h18692",
+   "text": "What you get by achieving your goals is not as important as what you become by achieving your goals.",
+   "author": "Henry David Thoreau",
+   "category": "Success",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-29T08:24:29.856Z"
+  },
+  {
+   "id": "z-a4emq3olyzqo",
+   "text": "Obstacles don't block the path, they are the path.",
+   "author": "Zen Proverb",
+   "category": "Resilience",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-29T08:24:29.856Z"
+  },
+  {
+   "id": "z-w0rp9o6ic684",
+   "text": "Everyone you meet is fighting a battle you know nothing about. Be kind. Always.",
+   "author": "Robin Williams",
+   "category": "Empathy",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-29T08:24:29.856Z"
+  },
+  {
+   "id": "z-1hrysop1odou95",
+   "text": "Lack of emotion causes lack of progress and lack of motivation.",
+   "author": "Tony Robbins",
+   "category": "Innovation",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-29T08:24:29.856Z"
+  },
+  {
+   "id": "z-75csqod4wmdb",
+   "text": "I do not exist to impress the world. I exist to live my life in a way that will make me happy.",
+   "author": "Richard Bach",
+   "category": "Happiness",
+   "tags": [
+    "Life Philosophy"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-29T08:24:29.856Z"
+  },
+  {
+   "id": "z-obp86t8euxjr",
+   "text": "We can change our lives. We can do, have, and be exactly what we wish.",
+   "author": "Tony Robbins",
+   "category": "Change",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-29T08:24:29.856Z"
+  },
   {
    "id": "z-85sn48htd3ar",
    "text": "Life is the art of drawing sufficient conclusions from insufficient premises.",
