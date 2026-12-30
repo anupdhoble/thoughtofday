@@ -1,6 +1,90 @@
 {
- "updatedAt": "2026-12-29T08:24:29.857Z",
+ "updatedAt": "2026-12-30T07:59:06.293Z",
  "quotes": [
+  {
+   "id": "z-1f7fb445n5nhb",
+   "text": "Happiness is not a goal...it's a by-product of a life well lived.",
+   "author": "Eleanor Roosevelt",
+   "category": "Happiness",
+   "tags": [
+    "Success",
+    "Life Philosophy"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-30T07:59:06.292Z"
+  },
+  {
+   "id": "z-ncvpkl4zb3qb",
+   "text": "Success usually comes to those who are too busy to be looking for it.",
+   "author": "Colin R. Davis",
+   "category": "Success",
+   "tags": [
+    "Perspective"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-30T07:59:06.292Z"
+  },
+  {
+   "id": "z-1pj9g4842dpl",
+   "text": "As you love yourself, life loves you back.",
+   "author": "Kamal Ravikant",
+   "category": "Self-Belief",
+   "tags": [
+    "Relationships",
+    "Life Philosophy"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-30T07:59:06.292Z"
+  },
+  {
+   "id": "z-aaflwo1wxxlu9",
+   "text": "Any fool can turn a blind eye but who knows what the ostrich sees in the sand.",
+   "author": "Samuel Beckett",
+   "category": "Perspective",
+   "tags": [
+    "Wisdom"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-30T07:59:06.292Z"
+  },
+  {
+   "id": "z-1l40ngd1ku0clt",
+   "text": "You cannot find peace avoiding life.",
+   "author": "Virginia Woolf",
+   "category": "Mindfulness",
+   "tags": [
+    "Life Philosophy"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-30T07:59:06.292Z"
+  },
+  {
+   "id": "z-145coxebr7fxq",
+   "text": "Let my soul smile through my heart and my heart smile through my eyes, that I may scatter rich smiles in sad hearts.",
+   "author": "Paramahansa Yogananda",
+   "category": "Positive Thinking",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-30T07:59:06.292Z"
+  },
   {
    "id": "z-hh3i3f1h18692",
    "text": "What you get by achieving your goals is not as important as what you become by achieving your goals.",
