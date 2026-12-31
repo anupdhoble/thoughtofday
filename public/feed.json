@@ -1,6 +1,90 @@
 {
- "updatedAt": "2026-12-30T07:59:06.293Z",
+ "updatedAt": "2026-12-31T07:59:12.084Z",
  "quotes": [
+  {
+   "id": "z-6d0js53ifxx",
+   "text": "Do not regret the past. Look to the future.",
+   "author": "Soyen Shaku",
+   "category": "Optimism",
+   "tags": [
+    "Perspective"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-31T07:59:12.083Z"
+  },
+  {
+   "id": "z-1j0id5x64sxvg",
+   "text": "To succeed takes more than the desire to win. It also takes the acceptance that we could fail.",
+   "author": "Simon Sinek",
+   "category": "Failure",
+   "tags": [
+    "Success"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-31T07:59:12.083Z"
+  },
+  {
+   "id": "z-1551k811vebb66",
+   "text": "Persistence. Perfection. Patience. Power. Prioritize your passion. It keeps you sane.",
+   "author": "Criss Jami",
+   "category": "Patience",
+   "tags": [
+    "Consistency"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-31T07:59:12.083Z"
+  },
+  {
+   "id": "z-6a2fp618z75r7",
+   "text": "Avoiding failure is to avoid progress.",
+   "author": null,
+   "category": "Innovation",
+   "tags": [
+    "Failure"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-31T07:59:12.083Z"
+  },
+  {
+   "id": "z-vw0ek715cau4p",
+   "text": "Life is a series of choices and all we can do is make them.",
+   "author": "Kamal Ravikant",
+   "category": "Decision Making",
+   "tags": [
+    "Life Philosophy"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-31T07:59:12.083Z"
+  },
+  {
+   "id": "z-3h2t7swu80mk",
+   "text": "You get paid in direct proportion to the difficulty of problems you solve.",
+   "author": "Elon Musk",
+   "category": "Problem Solving",
+   "tags": [
+    "Resilience"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2026-12-31T07:59:12.083Z"
+  },
   {
    "id": "z-1f7fb445n5nhb",
    "text": "Happiness is not a goal...it's a by-product of a life well lived.",
