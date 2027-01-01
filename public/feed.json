@@ -1,6 +1,83 @@
 {
- "updatedAt": "2026-12-31T07:59:12.084Z",
+ "updatedAt": "2027-01-01T08:29:06.351Z",
  "quotes": [
+  {
+   "id": "z-1vaoi6zgg0xft",
+   "text": "Nothing endures but change.",
+   "author": "Heraclitus",
+   "category": "Change",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-01T08:29:06.350Z"
+  },
+  {
+   "id": "z-1e9jy56184uhzm",
+   "text": "The best investment you can make, is an investment in yourself... The more you learn, the more you'll earn.",
+   "author": "Warren Buffett",
+   "category": "Continuous Learning",
+   "tags": [
+    "Self-Belief",
+    "Excellence"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-01T08:29:06.350Z"
+  },
+  {
+   "id": "z-1im759n18tv9k6",
+   "text": "Life is a gift. Never forget to enjoy and bask in every moment you are in.",
+   "author": "Celestine Chua",
+   "category": "Life Philosophy",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-01T08:29:06.350Z"
+  },
+  {
+   "id": "z-1r821tj1jj1c3e",
+   "text": "Any game becomes important when you know and love the players.",
+   "author": "W.P. Kinsella",
+   "category": "Relationships",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-01T08:29:06.350Z"
+  },
+  {
+   "id": "z-2y7v2zhzyckz",
+   "text": "No matter how smart we may think we are, no matter how committed we are to our truth, we can lose our way.",
+   "author": "Kamal Ravikant",
+   "category": "Integrity",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-01T08:29:06.350Z"
+  },
+  {
+   "id": "z-9mq3my1ir10h8",
+   "text": "Peace if possible, truth at all costs.",
+   "author": "Martin Luther",
+   "category": "Integrity",
+   "tags": [
+    "Mindfulness"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-01T08:29:06.350Z"
+  },
   {
    "id": "z-6d0js53ifxx",
    "text": "Do not regret the past. Look to the future.",
