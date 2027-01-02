@@ -1,6 +1,86 @@
 {
- "updatedAt": "2027-01-01T08:29:06.351Z",
+ "updatedAt": "2027-01-02T07:47:26.977Z",
  "quotes": [
+  {
+   "id": "z-kd5xe51exh1ip",
+   "text": "Listen to the secret sound, the real sound, which is inside you.",
+   "author": "Kabir",
+   "category": "Communication",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-02T07:47:26.976Z"
+  },
+  {
+   "id": "z-133xczb116ndlm",
+   "text": "You are not only responsible for what you say, but also for what you do not say.",
+   "author": "Martin Luther",
+   "category": "Ownership",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-02T07:47:26.976Z"
+  },
+  {
+   "id": "z-1q7ik5o8vva37",
+   "text": "Be truthful about your emotions, and use your mind and emotions in your favor, not against yourself.",
+   "author": "Robert Kiyosaki",
+   "category": "Integrity",
+   "tags": [
+    "Self-Belief",
+    "Perspective"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-02T07:47:26.976Z"
+  },
+  {
+   "id": "z-1313d9vf3a6km",
+   "text": "I don't pretend to know everything; I just only speak on matters I know I'll win.",
+   "author": "Criss Jami",
+   "category": "Communication",
+   "tags": [],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-02T07:47:26.976Z"
+  },
+  {
+   "id": "z-1bbvsm2diggo",
+   "text": "A man is not called wise because he talks and talks again; but if he is peaceful, loving and fearless then he is in truth called wise.",
+   "author": "Buddha",
+   "category": "Integrity",
+   "tags": [
+    "Communication",
+    "Relationships"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-02T07:47:26.976Z"
+  },
+  {
+   "id": "z-wzt1c1ta3bv5",
+   "text": "Fill your mind with various competing thoughts and decide which make sense.",
+   "author": "Warren Buffett",
+   "category": "Decision Making",
+   "tags": [
+    "Perspective"
+   ],
+   "attribution": "uncertain",
+   "provider": "zenquotes",
+   "sourceUrl": "https://zenquotes.io/",
+   "weight": 1,
+   "addedAt": "2027-01-02T07:47:26.976Z"
+  },
   {
    "id": "z-1vaoi6zgg0xft",
    "text": "Nothing endures but change.",
